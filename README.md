@@ -17,6 +17,25 @@
              └─ 换地址   到期重查，TCP 建连失败时暂避旧地址并重试
 ```
 
+## 一键安装（Debian / Ubuntu）
+
+适用于 AMD64 和 ARM64。使用 SSH 登录具有 root 或 sudo 权限的账户。需要 systemd、curl、可访问 GitHub 的网络、网卡上已分配的公网 IPv4，以及已配置并能在重启后恢复的 HE 6in4 隧道。脚本会按需通过 APT 补齐依赖，需要 Python 3.8 或更高版本。
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/CalCulatorT2/FlyingFishCoveDNS/49541a1d0d089804137802ae70fea145151b6c44/install.sh | bash
+```
+
+[查看安装脚本](install.sh) · 对应脚本的 SHA-256 为 `a3e2648f6ecf298ae4ffe7926d195ba908746ffb6587bca2ba30386392d511ab`。
+
+1. **选择出入口。** 脚本检查启用的 SIT 隧道和接口上的稳定 `2001:470::/32` 地址，使用专用账户 `ffcdns` 逐一实测 DNS、TLS 和 TCP。不会申请新隧道，也不改动原有路由、系统 DNS 或旧节点。检测不到可用出口时停止。仅 IPv6、NAT 映射、未配置隧道或仅有原生 IPv6 的主机不适用。
+2. **安装服务。** 脚本从 v0.2.0 下载对应架构，校验安装包及可执行文件，生成随机密码，自动选择 8388 至 8407 中首个空闲 TCP 端口。系统服务为 `flyingfishcove.service`，启用开机自启和失败重试。已开启 UFW 时会放行选定入口 IPv4 的该 TCP 端口。云安全组或其他防火墙须另行允许客户端连接该端口。
+3. **导入配置。** 用 SFTP 从登录账户的主目录取回 `FlyingFishCoveDNS.yaml`，如有同名文件请以脚本显示的文件名为准。导入 Clash Verge，选用该配置和 FEIYU，开启系统代理、使用规则模式，首次测试先关闭 TUN。客户端连接 VPS 入口 IPv4，服务端通过选定的 HE IPv6 访问支持 IPv6 的网站。仅支持目标 TCP 80/443。
+4. **检查与重跑。** 用 `systemctl status flyingfishcove --no-pager` 查看状态。原入口和出口未变时，重复运行会检查已有安装并导出原节点的 YAML，保留密码。服务器配置保存在 `/opt/flyingfishcove/server.json`。请勿分享配置、YAML 或含地址的诊断输出。
+
+如需手动指定参数，将命令末尾的 `| bash` 改为 `| bash -s -- --port 8443 --interface he6`，并替换对应值。还可使用 `--server` 选择本机公网 IPv4，`--source` 选择已配置的 HE 地址，`--no-ufw` 跳过 UFW 设置。若系统没有 curl，先用管理员权限安装 `curl` 和 `ca-certificates`。
+
+可在源码目录用 `python3 -B testdata/test_install.py` 运行离线模拟测试。测试不操作本机网络、账户或 systemd。
+
 ## 0.2.0 兼容范围
 
 项目不再导入任何外部 Go 模块。Shadowsocks 线格式、DNS 报文、域名转换、主域边界、查询合并与 Linux 设备绑定由本项目实现。密码学原语和 TLS 沿用 Go 标准库。详见 `DEPENDENCIES.md`。
