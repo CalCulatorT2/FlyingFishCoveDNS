@@ -15,7 +15,7 @@
 
 ## 标准库与数据来源
 
-- 网络、HTTPS、随机数和加密原语依赖 Go 1.27.5 标准库。该工具链内部使用了 `vendor/golang.org/x/crypto`、`x/net`、`x/sys`、`x/text` 下的部分组件。项目没有直接导入这些包。`go version -m` 的外部模块数为 0，不代表底层标准库完全不含上述代码。详细清单见 `dependency-audit.txt` 或源码的 `testdata/results/dependency-audit.txt`。Go 及这些工具链内置组件附相同的 `GO-LICENSE.txt`。
+- 网络、HTTPS、随机数和加密原语依赖 Go 1.27.5 标准库。该工具链内部使用了 `vendor/golang.org/x/crypto`、`x/net`、`x/sys`、`x/text` 下的部分组件。项目没有直接导入这些包。`go version -m` 的外部模块数为 0，不代表底层标准库完全不含上述代码。详细清单见 `dependency-audit.txt` 或源码的 `testdata/results/dependency-audit.txt`。Go 及这些工具链内置组件的许可见 [Go 许可原文](third_party/go/LICENSE.txt)。v0.2.0 发行包内对应文件名为 `GO-LICENSE.txt`。
 - 后缀判断按照[公共后缀表格式](https://github.com/publicsuffix/list/wiki/Format)实现。使用[官方纯数据](https://publicsuffix.org/list/public_suffix_list.dat) 2026-12-23 快照，处理后得到 10,637 条规则。源表、生成器及 MPL 2.0 许可见源码中的 `testdata/psl`，程序包中附可读的转换结果 `data/rules.txt` 和许可。未来更新该表需要重建程序。
 - 使用 [Unicode 17.0.0 公共数据](https://www.unicode.org/Public/17.0.0/) 生成域名字符属性表。对应许可随附。生成器 `internal/domain/gen_unicode.py` 记录文件来源与校验和。运行时不会联网下载数据。
 - 协议依据包括 [DNS 报文规范](https://www.rfc-editor.org/rfc/rfc1035)、[ECS](https://www.rfc-editor.org/rfc/rfc7871)、[Shadowsocks AEAD](https://shadowsocks.org/doc/aead.html) 和 [Punycode](https://www.rfc-editor.org/rfc/rfc3492)。
