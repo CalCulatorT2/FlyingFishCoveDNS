@@ -1,0 +1,30 @@
+# Local configuration and access credentials
+*.json
+*.yaml
+*.yml
+!/.github/workflows/*.yaml
+!/.github/workflows/*.yml
+.env
+.env.*
+*.pem
+*.key
+*.ppk
+*.pfx
+id_rsa*
+id_ed25519*
+
+# Build output, release archives and local tests
+/build/
+/dist/
+/feiyu
+*.exe
+*.test
+*.tar.gz
+*.zip
+*.log
+*.html
+*.png
+*.jpg
+*.webp
+__pycache__/
+.playwright-mcp/

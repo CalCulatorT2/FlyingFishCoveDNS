@@ -1,0 +1,32 @@
+[Unit]
+Description=Flying Fish Cove DNS - Shadowsocks TCP via HE IPv6
+Wants=network-online.target
+After=network-online.target
+# Before deploying, separately verify the HE interface, UID routing rules
+# and port ownership. This example never starts/stops the previous service.
+
+[Service]
+Type=simple
+# Replace with the dedicated service account on this host.
+User=feiyu
+ExecStartPre=/usr/local/bin/feiyu check -config /etc/feiyu/server.json
+ExecStart=/usr/local/bin/feiyu serve -config /etc/feiyu/server.json
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=20
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+RestrictSUIDSGID=true
+LockPersonality=true
+LimitNOFILE=4096
+
+[Install]
+WantedBy=multi-user.target

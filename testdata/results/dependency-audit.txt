@@ -1,0 +1,20 @@
+PASS: 46 Go files, main module feiyu, no external project imports or vendor tree
+Go toolchain internal packages (not direct project imports):
+  vendor/golang.org/x/crypto/cryptobyte/asn1
+  vendor/golang.org/x/crypto/cryptobyte
+  vendor/golang.org/x/crypto/internal/alias
+  vendor/golang.org/x/crypto/chacha20
+  vendor/golang.org/x/crypto/internal/poly1305
+  vendor/golang.org/x/sys/cpu
+  vendor/golang.org/x/crypto/chacha20poly1305
+  vendor/golang.org/x/net/dns/dnsmessage
+  vendor/golang.org/x/text/transform
+  vendor/golang.org/x/text/unicode/bidi
+  vendor/golang.org/x/text/secure/bidirule
+  vendor/golang.org/x/text/unicode/norm
+  vendor/golang.org/x/net/idna
+  vendor/golang.org/x/net/http/httpguts
+  vendor/golang.org/x/net/http/httpproxy
+  vendor/golang.org/x/net/http2/hpack
+PASS: amd64 go1.27.5, 7409788 bytes, static ELF, 0 external modules, sha256 25be95f09335c9a404582cba67fa624898c14ce18ea46183c605ccedc876a1b6
+PASS: arm64 go1.27.5, 6881404 bytes, static ELF, 0 external modules, sha256 d72d4d0991dd73b0bd35a51c24240f5bbf867735ff1ac5a4e436bf3f1d67a8a1
